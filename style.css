@@ -1,0 +1,282 @@
+:root {
+  --nuit: #2b1055;
+  --prune: #5b1e7a;
+  --rose: #ff4d8d;
+  --soleil: #ffd23f;
+  --lagon: #2ec4b6;
+  --creme: #fff8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 110%, var(--prune), var(--nuit) 70%) fixed;
+  color: var(--creme);
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-weight: 600;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+#progres { display: flex; gap: 8px; list-style: none; }
+#progres li {
+  width: 14px; height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 248, 240, .22);
+  transition: background .3s, transform .3s;
+}
+#progres li.fait { background: var(--lagon); }
+#progres li.ici { background: var(--soleil); transform: scale(1.35); }
+
+#son {
+  background: none;
+  border: 2px solid rgba(255, 248, 240, .35);
+  border-radius: 99px;
+  color: inherit;
+  font: inherit;
+  font-size: .85rem;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 8px 16px 48px; }
+
+.scene { display: none; flex-direction: column; align-items: center; gap: 18px; }
+.scene.active { display: flex; animation: entree .5s ease; }
+@keyframes entree { from { opacity: 0; transform: translateY(24px); } }
+
+h1, h2 {
+  font-family: "Bagel Fat One", "Arial Black", sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, .28);
+}
+h1 { font-size: clamp(2.2rem, 9vw, 3.8rem); }
+h2 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+p { font-size: 1.05rem; line-height: 1.5; }
+
+button:focus-visible { outline: 3px solid var(--lagon); outline-offset: 4px; }
+
+.btn {
+  font-family: "Bagel Fat One", "Arial Black", sans-serif;
+  font-size: 1.15rem;
+  color: var(--nuit);
+  background: var(--soleil);
+  border: 0;
+  border-radius: 99px;
+  padding: 14px 28px;
+  box-shadow: 0 6px 0 #b98d00;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98d00; }
+.btn.secondaire { background: var(--creme); box-shadow: 0 6px 0 #b7a99a; }
+.lien { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* ---------- 1. Boîte cadeau ---------- */
+.boite {
+  position: relative;
+  width: 220px; height: 210px;
+  margin-top: 36px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: respire 2s ease-in-out infinite;
+}
+.corps, .couvercle { position: absolute; display: block; }
+.corps {
+  left: 10px; bottom: 0;
+  width: 200px; height: 150px;
+  border-radius: 8px 8px 20px 20px;
+  background:
+    linear-gradient(90deg, transparent 82px, var(--soleil) 82px 118px, transparent 118px),
+    radial-gradient(circle, rgba(255,255,255,.35) 5px, transparent 6px) 0 0 / 34px 34px,
+    var(--rose);
+}
+.couvercle {
+  left: 0; top: 14px;
+  width: 220px; height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, transparent 92px, var(--soleil) 92px 128px, transparent 128px), #ff2f78;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .18);
+  transition: transform .8s cubic-bezier(.3, 1.6, .5, 1), opacity .8s;
+  z-index: 1;
+}
+.noeud::before, .noeud::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  width: 58px; height: 36px;
+  border: 12px solid var(--soleil);
+  border-radius: 50% 50% 0 50%;
+}
+.noeud::before { left: 52px; transform: rotate(18deg); }
+.noeud::after { right: 52px; transform: scaleX(-1) rotate(18deg); }
+.boite.secoue { animation: secoue .5s; }
+.boite.ouverte .couvercle { transform: translate(70px, -190px) rotate(38deg); opacity: 0; }
+@keyframes respire { 50% { transform: scale(1.05); } }
+@keyframes secoue {
+  20% { transform: rotate(-12deg) scale(1.08); }
+  40% { transform: rotate(11deg) scale(1.1); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(5deg); }
+}
+
+/* ---------- 2. Ballons ---------- */
+#phrase { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 40px; }
+#phrase span {
+  min-width: 44px;
+  border-bottom: 4px dotted rgba(255, 248, 240, .4);
+  font-family: "Bagel Fat One", "Arial Black", sans-serif;
+  font-size: 1.6rem;
+  color: var(--soleil);
+}
+#phrase span.trouve { border-color: transparent; animation: rebond .5s; }
+@keyframes rebond { 50% { transform: scale(1.5); } }
+#ciel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 24px; width: min(100%, 380px); margin: 8px 0 32px; }
+.ballon {
+  position: relative;
+  justify-self: center;
+  width: 78px; height: 96px;
+  border: 0;
+  border-radius: 50% 50% 48% 48%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 6%, var(--c) 30%);
+  cursor: pointer;
+  animation: flotte 2.6s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+.ballon::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 99%;
+  width: 2px; height: 34px;
+  background: rgba(255, 248, 240, .5);
+}
+.ballon.eclate { visibility: hidden; }
+@keyframes flotte { from { transform: translateY(-8px) rotate(-4deg); } to { transform: translateY(10px) rotate(4deg); } }
+
+/* ---------- 3. Gâteau ---------- */
+.gateau { display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+#bougies { display: flex; gap: 18px; height: 92px; align-items: flex-end; }
+.bougie {
+  position: relative;
+  width: 14px; height: 54px;
+  border: 0;
+  border-radius: 4px;
+  background: repeating-linear-gradient(45deg, var(--creme) 0 6px, var(--lagon) 6px 12px);
+  cursor: pointer;
+}
+.bougie::before { content: ""; position: absolute; inset: -40px -9px 0; } /* zone tactile plus large */
+.bougie::after {
+  content: "";
+  position: absolute;
+  left: -2px; top: -32px;
+  width: 18px; height: 28px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #fff 0 18%, var(--soleil) 40%, #ff7b00);
+  box-shadow: 0 0 24px 8px rgba(255, 190, 40, .55);
+  animation: flamme .35s ease-in-out infinite alternate;
+}
+.bougie.eteinte::after { width: 6px; height: 16px; left: 4px; top: -20px; background: rgba(255,255,255,.4); box-shadow: none; animation: fumee 1.4s forwards; }
+@keyframes flamme { from { transform: scale(1) rotate(-4deg); } to { transform: scale(1.12, .9) rotate(4deg); } }
+@keyframes fumee { to { opacity: 0; transform: translateY(-34px) scale(2); } }
+.etage {
+  border-radius: 18px 18px 6px 6px;
+  background: linear-gradient(var(--creme) 0 22px, transparent 22px),
+    radial-gradient(circle at 50% 0, var(--creme) 14px, transparent 15px) 0 20px / 36px 36px repeat-x,
+    var(--rose);
+}
+.etage.haut { width: 210px; height: 74px; }
+.etage.bas { width: 280px; height: 86px; background-color: var(--lagon); }
+.assiette { width: 320px; max-width: 90vw; height: 14px; border-radius: 99px; background: var(--creme); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+/* ---------- 4. Cartes ---------- */
+#cartes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; }
+.carte { height: 170px; border: 0; background: none; perspective: 800px; cursor: pointer; color: inherit; font: inherit; }
+.faces { position: relative; display: block; height: 100%; transform-style: preserve-3d; transition: transform .7s; }
+.carte.retournee .faces { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.recto { background: var(--c); font-size: 3.4rem; }
+.verso { background: var(--creme); color: var(--nuit); transform: rotateY(180deg); line-height: 1.35; }
+.verso strong { font-family: "Bagel Fat One", "Arial Black", sans-serif; font-weight: 400; font-size: 1.2rem; color: #c4175a; }
+
+/* ---------- 5. Grattage ---------- */
+.ticket {
+  position: relative;
+  width: min(100%, 420px); height: 230px;
+  border-radius: 22px;
+  border: 5px dashed var(--soleil);
+  overflow: hidden;
+  background: var(--creme);
+}
+#surprise {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  white-space: pre-line;
+  color: var(--nuit);
+  font-family: "Bagel Fat One", "Arial Black", sans-serif;
+  font-size: 1.6rem;
+  user-select: none;
+}
+#grattoir { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .8s; }
+#grattoir.fini { opacity: 0; pointer-events: none; }
+
+/* ---------- 6. Question ---------- */
+.choix { display: flex; justify-content: center; align-items: center; gap: 32px; min-height: 180px; }
+#oui { transform: scale(var(--taille, 1)); }
+#non.fuite { position: fixed; z-index: 5; transition: left .18s, top .18s; }
+
+/* ---------- 7. Lettre ---------- */
+.enveloppe {
+  position: relative;
+  width: 260px; height: 170px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--creme);
+  box-shadow: 0 14px 0 rgba(0, 0, 0, .2);
+  cursor: pointer;
+  animation: respire 1.8s ease-in-out infinite;
+}
+.rabat { position: absolute; inset: 0 0 45% 0; border-radius: 14px 14px 0 0; background: #f1dfcc; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.sceau { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); font-size: 3rem; }
+.lettre {
+  width: 100%;
+  min-height: 420px;
+  padding: 28px 24px;
+  border-radius: 14px;
+  background:
+    linear-gradient(rgba(255, 248, 240, .65), rgba(255, 248, 240, .65)),
+    url("Salma.jpeg") center / cover no-repeat;
+  color: var(--nuit);
+  text-align: left;
+  animation: entree .6s ease;
+}
+#texte { white-space: pre-line; min-height: 9em; }
+#signature { margin-top: 16px; text-align: right; font-family: "Bagel Fat One", "Arial Black", sans-serif; color: #c4175a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

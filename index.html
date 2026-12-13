@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Une surprise pour toi 🎁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <header>
+    <ol id="progres"></ol>
+    <button id="son">🔊 Son</button>
+  </header>
+
+  <main>
+    <!-- 1. La boîte cadeau -->
+    <section class="scene active" data-scene="cadeau">
+      <h1 id="titre-cadeau">Tu as reçu un cadeau</h1>
+      <p id="aide-cadeau">Touche la boîte 3 fois pour l'ouvrir</p>
+      <button class="boite" id="boite">
+        <span class="couvercle"><span class="noeud"></span></span>
+        <span class="corps"></span>
+      </button>
+    </section>
+
+    <!-- 2. Les ballons -->
+    <section class="scene" data-scene="ballons">
+      <h2>Éclate tous les ballons</h2>
+      <p>Chaque ballon cache un mot</p>
+      <div id="phrase"></div>
+      <div id="ciel"></div>
+      <button class="btn suivant" data-vers="gateau" hidden>Voir le gâteau</button>
+    </section>
+
+    <!-- 3. Le gâteau -->
+    <section class="scene" data-scene="gateau">
+      <h2 id="titre-gateau">Fais un vœu, puis souffle</h2>
+      <p id="aide-gateau">Souffle dans le micro, ou touche les flammes</p>
+      <div class="gateau">
+        <div id="bougies"></div>
+        <div class="etage haut"></div>
+        <div class="etage bas"></div>
+        <div class="assiette"></div>
+      </div>
+      <div class="actions">
+        <button class="btn secondaire" id="micro">Souffler avec le micro</button>
+        <button class="btn suivant" data-vers="cartes" hidden>Continuer</button>
+      </div>
+    </section>
+
+    <!-- 4. Les cartes -->
+    <section class="scene" data-scene="cartes">
+      <h2>Pourquoi tu comptes</h2>
+      <p>Retourne toutes les cartes</p>
+      <div id="cartes"></div>
+      <button class="btn suivant" data-vers="grattage" hidden>Gratter ma surprise</button>
+    </section>
+
+    <!-- 5. Le ticket à gratter -->
+    <section class="scene" data-scene="grattage">
+      <h2>Gratte pour découvrir</h2>
+      <p>Frotte avec ton doigt ou ta souris</p>
+      <div class="ticket">
+        <div id="surprise"></div>
+        <canvas id="grattoir"></canvas>
+      </div>
+      <button class="lien" id="reveler">Révéler sans gratter</button>
+      <button class="btn suivant" data-vers="question" hidden>Continuer</button>
+    </section>
+
+    <!-- 6. La question piège -->
+    <section class="scene" data-scene="question">
+      <h2 id="question"></h2>
+      <p id="taquin">Réponds honnêtement 😏</p>
+      <div class="choix">
+        <button class="btn" id="oui">Oui, trop !</button>
+        <button class="btn secondaire" id="non">Non</button>
+      </div>
+    </section>
+
+    <!-- 7. La lettre -->
+    <section class="scene" data-scene="lettre">
+      <h2 id="titre-final"></h2>
+      <button class="enveloppe" id="enveloppe">
+        <span class="rabat"></span>
+        <span class="sceau">💌</span>
+      </button>
+      <article class="lettre" id="lettre" hidden>
+        <p id="texte"></p>
+        <p id="signature"></p>
+      </article>
+      <p>Touche le ciel pour lancer des feux d'artifice</p>
+      <button class="btn secondaire" id="rejouer">Rejouer</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
